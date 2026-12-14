@@ -6,7 +6,7 @@ export const VAT_RATE = 0.12; // QQS (Uzbekistan VAT) 12%
 
 export const SAFETY_DAYS = 6;
 
-export const REPO_URL = 'https://github.com/MuhammadjonTolaganov/ombor-ai';
+export const REPO_URL = 'https://github.com/MuhammadjonTolaganov/ombor-hisob';
 
 export const CATEGORIES = {
   construction: {

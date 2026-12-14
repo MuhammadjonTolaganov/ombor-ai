@@ -46,7 +46,7 @@ export function Navbar({ active }) {
         <button onClick={() => go('overview')} className="flex items-center gap-2.5 pl-1">
           <Logo size={30} />
           <span className="font-display text-[17px] font-semibold tracking-tight text-white">
-            Ombor<span className="bg-gradient-to-r from-cyan-400 to-violet-500 bg-clip-text text-transparent">AI</span>
+            Ombor<span className="bg-gradient-to-r from-cyan-400 to-violet-500 bg-clip-text text-transparent">Hisob</span>
           </span>
         </button>
         <div className="mx-auto hidden items-center gap-0.5 xl:flex">

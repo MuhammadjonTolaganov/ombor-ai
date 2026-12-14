@@ -6,7 +6,7 @@ export const translations = {
   'nav.overview': { uz: 'Umumiy ko‘rinish', ru: 'Обзор', en: 'Executive Overview' },
   'nav.inventory': { uz: 'Ombor va narxlar', ru: 'Склад и цены', en: 'Inventory & Auto-Pricing' },
   'nav.telegram': { uz: 'Telegram B2B bot', ru: 'Telegram B2B-бот', en: 'Telegram B2B Bot' },
-  'nav.alerts': { uz: 'AI ogohlantirishlar', ru: 'AI-оповещения и счета', en: 'AI Alerts & Invoices' },
+  'nav.alerts': { uz: 'Ogohlantirishlar', ru: 'Оповещения и счета', en: 'Alerts & Invoices' },
   'nav.architecture': { uz: 'Backend arxitektura', ru: 'Архитектура', en: 'Backend Architecture' },
   'nav.status': { uz: 'Tizim ishlamoqda • FastAPI + PostgreSQL', ru: 'Система онлайн • FastAPI + PostgreSQL', en: 'System Online • FastAPI + PostgreSQL' },
   'nav.language': { uz: 'Til', ru: 'Язык', en: 'Language' },
@@ -14,15 +14,15 @@ export const translations = {
   // hero
   'hero.chip1': { uz: 'Real vaqtdagi hisob', ru: 'Учёт в реальном времени', en: 'Real-time ledger' },
   'hero.chip2': { uz: 'Telegram orqali buyurtmalar', ru: 'Заказы через Telegram', en: 'Telegram webhook intake' },
-  'hero.chip3': { uz: 'AI talab prognozi', ru: 'AI-прогноз спроса', en: 'AI demand forecasting' },
+  'hero.chip3': { uz: 'Talab prognozi', ru: 'Прогноз спроса', en: 'Demand forecasting' },
   'hero.eyebrow': { uz: 'Ta‘minot zanjiri ERP · O‘zbekiston ulgurji va chakana savdo', ru: 'ERP цепочки поставок · опт и розница Узбекистана', en: 'Supply-chain ERP · Uzbekistan wholesale & retail' },
-  'hero.titleBefore': { uz: '', ru: 'Автономный интеллект склада для ', en: 'Autonomous Inventory Intelligence for ' },
+  'hero.titleBefore': { uz: '', ru: 'Живой складской учёт для ', en: 'Live Inventory Control for ' },
   'hero.titleAccent': { uz: 'Qurilish va ulgurji savdo', ru: 'строительных и оптовых', en: 'Construction & Wholesale' },
   'hero.titleAfter': { uz: ' ta‘minot zanjirlari uchun aqlli ombor tizimi.', ru: ' цепочек поставок.', en: ' Supply Chains.' },
   'hero.desc': {
-    uz: 'Sement, armatura, quvur, bo‘yoq va santexnika uchun bitta jonli hisob. Buyurtmalar Telegram’dan keladi, zaxira real vaqtda o‘zgaradi, narxlar valyuta kursiga moslashadi, AI esa tovar tugashidan oldin ogohlantiradi.',
-    ru: 'Единый живой учёт цемента, арматуры, труб, краски и сантехники. Заказы приходят из Telegram, остатки меняются в реальном времени, цены следуют за курсом, а AI предупреждает о дефиците заранее.',
-    en: 'One live ledger for cement, rebar, pipes, paint and sanitaryware. Orders arrive from Telegram, stock moves in real time, prices follow the exchange rate, and the AI flags every stockout before it happens.',
+    uz: 'Sement, armatura, quvur, bo‘yoq va santexnika uchun bitta jonli hisob. Buyurtmalar Telegram’dan keladi, zaxira real vaqtda o‘zgaradi, narxlar valyuta kursiga moslashadi, tizim esa tovar tugashidan oldin ogohlantiradi.',
+    ru: 'Единый живой учёт цемента, арматуры, труб, краски и сантехники. Заказы приходят из Telegram, остатки меняются в реальном времени, цены следуют за курсом, а система заранее предупреждает о дефиците.',
+    en: 'One live ledger for cement, rebar, pipes, paint and sanitaryware. Orders arrive from Telegram, stock moves in real time, prices follow the exchange rate, and the system flags every stockout before it happens.',
   },
   'hero.cta1': { uz: 'Jonli buyurtma demosi', ru: 'Запустить демо заказа', en: 'Run live order demo' },
   'hero.cta2': { uz: 'Omborni ochish', ru: 'Открыть склад', en: 'Open inventory' },
@@ -31,7 +31,7 @@ export const translations = {
   'kpi.skusSub': { uz: '{n} tasiga buyurtma kerak', ru: '{n} требуют дозаказа', en: '{n} need reorder' },
   'kpi.orders': { uz: 'Bugungi Telegram buyurtmalar', ru: 'Заказы Telegram сегодня', en: 'Telegram Orders Today' },
   'kpi.ordersSub': { uz: 'webhook orqali', ru: 'через webhook', en: 'via webhook' },
-  'kpi.prevent': { uz: 'AI tanqislikning oldini oldi', ru: 'AI-предотвращение дефицита', en: 'AI Stockout Prevention' },
+  'kpi.prevent': { uz: 'Tanqislikning oldi olindi', ru: 'Предотвращено дефицитов', en: 'Stockouts Prevented' },
   'kpi.preventSub': { uz: 'so‘nggi 90 kun', ru: 'за последние 90 дней', en: 'rolling 90 days' },
 
   // common
@@ -70,9 +70,9 @@ export const translations = {
   'inv.eyebrow': { uz: 'Ombor va avto-narxlash', ru: 'Склад и автоценообразование', en: 'Inventory & Auto-Pricing' },
   'inv.title': { uz: 'Valyuta kursini hisobga oladigan narxlar bilan real vaqtdagi ombor hisobi', ru: 'Учёт склада в реальном времени и цены с учётом курса', en: 'Real-time stock ledger with an exchange-rate-aware pricing engine' },
   'inv.desc': {
-    uz: 'Har bir + Kirim / − Chiqim zaxirani, ombor qiymatini va AI prognozini bir zumda yangilaydi. Kurs yoki ustama slayderini suring, butun katalog narxi o‘zgarish foizi bilan qayta hisoblanadi.',
-    ru: 'Каждый + Приход / − Расход сразу обновляет остаток, стоимость склада и AI-прогноз. Двигайте ползунки курса и наценки, и весь каталог пересчитается с видимой разницей.',
-    en: 'Every + Kirim / − Chiqim updates stock, warehouse value and the AI forecast in the same tick. Move the FX or margin sliders and the entire catalog reprices with visible diffs.',
+    uz: 'Har bir + Kirim / − Chiqim zaxirani, ombor qiymatini va prognozni bir zumda yangilaydi. Kurs yoki ustama slayderini suring, butun katalog narxi o‘zgarish foizi bilan qayta hisoblanadi.',
+    ru: 'Каждый + Приход / − Расход сразу обновляет остаток, стоимость склада и прогноз. Двигайте ползунки курса и наценки, и весь каталог пересчитается с видимой разницей.',
+    en: 'Every + Kirim / − Chiqim updates stock, warehouse value and the forecast in the same tick. Move the FX or margin sliders and the entire catalog reprices with visible diffs.',
   },
   'inv.search': { uz: 'SKU yoki nom bo‘yicha qidirish (masalan CEM-M500, armatura, bo‘yoq)…', ru: 'Поиск по SKU или названию (напр. CEM-M500, арматура, краска)…', en: 'Search SKU or item (e.g. CEM-M500, rebar, paint)…' },
   'inv.value': { uz: 'Ombor qiymati', ru: 'Стоимость склада', en: 'Warehouse value' },
@@ -152,14 +152,14 @@ export const translations = {
   'btn.dispatch': { uz: 'Jo‘natildi deb belgilash', ru: 'Отметить отгрузку', en: 'Mark dispatched' },
 
   // alerts
-  'al.eyebrow': { uz: 'AI ombor nazoratchisi va hisob-fakturalar', ru: 'AI-контроль остатков и счета', en: 'AI Low-Stock Sentinel & Invoices' },
-  'al.title': { uz: 'AI sotuv tezligi, yetkazish muddati va qoldiqni kuzatadi, keyin yechim tayyorlaydi', ru: 'AI следит за продажами, сроками поставки и остатками и готовит решение', en: 'The AI watches velocity, lead time and stock, then drafts the fix' },
+  'al.eyebrow': { uz: 'Qoldiq nazorati va hisob-fakturalar', ru: 'Контроль остатков и счета', en: 'Low-Stock Alerts & Invoices' },
+  'al.title': { uz: 'Tizim sotuv tezligi, yetkazish muddati va qoldiqni kuzatadi, keyin yechim tayyorlaydi', ru: 'Система следит за продажами, сроками поставки и остатками и готовит решение', en: 'The system watches velocity, lead time and stock, then drafts the fix' },
   'al.desc': {
     uz: 'Necha kunda tugashi so‘nggi 14 kunlik sotuv tezligidan hisoblanadi va har bir jo‘natmada yangilanadi. Buyurtma miqdori yetkazish muddati va 6 kunlik zaxirani qoplaydi.',
     ru: 'Дни до дефицита считаются по скорости продаж за 14 дней и обновляются с каждой отгрузкой. Объём дозаказа покрывает срок поставки плюс 6 дней страхового запаса.',
     en: 'Days-to-stockout use a rolling 14-day velocity that updates with every dispatch. Reorder quantities cover supplier lead time plus a 6-day safety buffer.',
   },
-  'al.active': { uz: 'AI nazoratchi · {n} ta ogohlantirish', ru: 'AI-контроль · активных предупреждений: {n}', en: 'AI Sentinel · {n} active alerts' },
+  'al.active': { uz: 'Qoldiq nazorati · {n} ta ogohlantirish', ru: 'Контроль остатков · активных предупреждений: {n}', en: 'Stock monitor · {n} active alerts' },
   'al.critical': { uz: 'Jiddiy', ru: 'Критично', en: 'Critical' },
   'al.warning': { uz: 'Diqqat', ru: 'Внимание', en: 'Warning' },
   'al.msg': {
@@ -171,7 +171,7 @@ export const translations = {
   'al.sent': { uz: '{id} yetkazib beruvchiga yuborildi · {qty} {unit}', ru: '{id} отправлен поставщику · {qty} {unit}', en: '{id} sent to supplier · {qty} {unit}' },
   'al.transit': { uz: '{id} yo‘lda · {qty} {unit}', ru: '{id} в пути · {qty} {unit}', en: '{id} in transit · {qty} {unit}' },
   'al.autoPO': { uz: 'Avto-buyurtma (PO) tayyorlash', ru: 'Автозаказ поставщику (PO)', en: 'Auto-Draft Supplier PO' },
-  'al.allGood': { uz: 'Barcha tovarlar 10 kundan ko‘proqqa yetadi. Nazoratchi kutish rejimida.', ru: 'Всех товаров хватит более чем на 10 дней. Контроль в режиме ожидания.', en: 'All SKUs have more than 10 days of cover. The sentinel is idle.' },
+  'al.allGood': { uz: 'Barcha tovarlar 10 kundan ko‘proqqa yetadi. Nazoratchi kutish rejimida.', ru: 'Всех товаров хватит более чем на 10 дней. Контроль в режиме ожидания.', en: 'All SKUs have more than 10 days of cover. The monitor is idle.' },
   'po.title': { uz: 'Yetkazib beruvchiga buyurtmalar', ru: 'Заказы поставщикам', en: 'Supplier Purchase Orders' },
   'po.total': { uz: 'jami {n}', ru: 'всего {n}', en: '{n} total' },
   'po.eta': { uz: 'Keladi {d}', ru: 'Поставка {d}', en: 'ETA {d}' },
@@ -185,11 +185,11 @@ export const translations = {
   'ivl.empty': { uz: 'Buyurtma qayta ishlangach hisob-fakturalar shu yerda chiqadi.', ru: 'Счета появятся здесь после обработки заказа.', en: 'Invoices appear here once an order is processed.' },
 
   // PO modal
-  'pom.badge': { uz: 'AI tayyorlagan buyurtma', ru: 'Заказ, подготовленный AI', en: 'AI-drafted purchase order' },
+  'pom.badge': { uz: 'Avtomatik tayyorlangan buyurtma', ru: 'Автоматически подготовленный заказ', en: 'Auto-drafted purchase order' },
   'pom.onHand': { uz: 'Qoldiq', ru: 'Остаток', en: 'On hand' },
   'pom.velocity': { uz: 'Sotuv tezligi', ru: 'Скорость продаж', en: 'Velocity' },
   'pom.lead': { uz: 'Yetkazish muddati', ru: 'Срок поставки', en: 'Lead time' },
-  'pom.qty': { uz: 'Buyurtma miqdori ({unit}) · AI tavsiyasi {n}', ru: 'Количество ({unit}) · AI рекомендует {n}', en: 'Order quantity ({unit}) · AI recommends {n}' },
+  'pom.qty': { uz: 'Buyurtma miqdori ({unit}) · tavsiya {n}', ru: 'Количество ({unit}) · рекомендовано {n}', en: 'Order quantity ({unit}) · suggested {n}' },
   'pom.unitCost': { uz: 'Birlik narxi (kurs bo‘yicha)', ru: 'Цена за единицу (по курсу)', en: 'Unit cost (FX-adjusted)' },
   'pom.delivery': { uz: 'Kutilayotgan yetkazish', ru: 'Ожидаемая поставка', en: 'Expected delivery' },
   'pom.coverAfter': { uz: 'Qabuldan keyin yetadi', ru: 'Запас после поставки', en: 'Cover after receipt' },
@@ -231,15 +231,15 @@ export const translations = {
   'iv.sign1': { uz: 'Rahbar / Direktor (imzo, M.O‘.)', ru: 'Руководитель (подпись, М.П.)', en: 'Director (signature, seal)' },
   'iv.sign2': { uz: 'Bosh hisobchi (imzo)', ru: 'Главный бухгалтер (подпись)', en: 'Chief accountant (signature)' },
   'iv.footer': {
-    uz: 'OmborAI tomonidan yaratildi · FastAPI + PostgreSQL · Portfolio demo hujjati, fiskal chek emas',
-    ru: 'Создано в OmborAI · FastAPI + PostgreSQL · Демо-документ для портфолио, не фискальный чек',
-    en: 'Generated by OmborAI · FastAPI + PostgreSQL · Portfolio demo document, not a fiscal receipt',
+    uz: 'OmborHisob tomonidan yaratildi · FastAPI + PostgreSQL · Portfolio demo hujjati, fiskal chek emas',
+    ru: 'Создано в OmborHisob · FastAPI + PostgreSQL · Демо-документ для портфолио, не фискальный чек',
+    en: 'Generated by OmborHisob · FastAPI + PostgreSQL · Portfolio demo document, not a fiscal receipt',
   },
   'iv.close': { uz: 'Yopish', ru: 'Закрыть', en: 'Close' },
 
   // architecture
   'arch.eyebrow': { uz: 'Backend arxitektura', ru: 'Архитектура бэкенда', en: 'Backend Architecture' },
-  'arch.title': { uz: 'Python FastAPI + PostgreSQL + Telegram webhook + AI prognoz', ru: 'Python FastAPI + PostgreSQL + Telegram webhook + AI-прогноз', en: 'Python FastAPI + PostgreSQL + Telegram webhook + AI forecasting' },
+  'arch.title': { uz: 'Python FastAPI + PostgreSQL + Telegram webhook + prognoz', ru: 'Python FastAPI + PostgreSQL + Telegram webhook + прогноз', en: 'Python FastAPI + PostgreSQL + Telegram webhook + forecasting' },
   'arch.desc': {
     uz: 'Dashboard ortidagi tizim. Ma’lumotlar bazasi sxemasini, prognoz xizmatini ko‘ring yoki endpointni chaqirib, shu sahifadagi jonli ma’lumotlardan tuzilgan javobni oling.',
     ru: 'Что стоит за дашбордом. Посмотрите схему БД, сервис прогнозов или вызовите эндпоинт и получите ответ из живых данных этой страницы.',
@@ -247,7 +247,7 @@ export const translations = {
   },
   'arch.n1': { uz: 'B2B xaridorlar', ru: 'B2B-покупатели', en: 'B2B buyers' },
   'arch.n3': { uz: 'jurnal · buyurtmalar', ru: 'журнал · заказы', en: 'ledger · orders' },
-  'arch.n4': { uz: 'AI prognoz xizmati', ru: 'AI-сервис прогнозов', en: 'AI Forecast Worker' },
+  'arch.n4': { uz: 'Prognoz xizmati', ru: 'Сервис прогнозов', en: 'Forecast Worker' },
   'arch.n4sub': { uz: 'Celery · 15 daq', ru: 'Celery · 15 мин', en: 'Celery · 15 min' },
   'arch.n5': { uz: 'React panel', ru: 'React-панель', en: 'React Dashboard' },
   'arch.endpoints': { uz: 'API endpointlar', ru: 'API-эндпоинты', en: 'API Endpoints' },
@@ -266,12 +266,12 @@ export const translations = {
   'arch.auth': { uz: 'Avtorizatsiya', ru: 'Авторизация', en: 'Auth' },
 
   // footer
-  'foot.tagline': { uz: 'OmborAI · Ombor, ta’minot ERP va AI tahlil', ru: 'OmborAI · Склад, ERP поставок и AI-аналитика', en: 'OmborAI · Inventory, Supply Chain ERP & AI Analytics' },
+  'foot.tagline': { uz: 'OmborHisob · Ombor, ta’minot ERP va tahlil', ru: 'OmborHisob · Склад, ERP поставок и аналитика', en: 'OmborHisob · Inventory, Supply Chain ERP & Analytics' },
   'foot.source': { uz: 'Manba kodi', ru: 'Исходный код', en: 'Source' },
 
   // toasts
-  'toast.critical': { uz: 'AI: {sku} tugab qolmoqda', ru: 'AI: {sku} критический остаток', en: 'AI Sentinel: {sku} critical' },
-  'toast.low': { uz: 'AI: {sku} chegaradan pastga tushdi', ru: 'AI: {sku} ниже порога', en: 'AI Sentinel: {sku} below threshold' },
+  'toast.critical': { uz: '{sku} tugab qolmoqda', ru: '{sku}: критический остаток', en: '{sku}: critical stock' },
+  'toast.low': { uz: '{sku} chegaradan pastga tushdi', ru: '{sku}: ниже порога', en: '{sku}: below threshold' },
   'toast.lowBody': { uz: '{name} endi {days} kunga yetadi. Tavsiya: {qty} {unit} buyurtma qiling.', ru: '{name}: хватит на {days} дн. Рекомендуемый заказ: {qty} {unit}.', en: '{name} now covers {days} days. Recommended reorder: {qty} {unit}.' },
   'toast.healthy': { uz: '{sku} yana yetarli', ru: '{sku} снова в норме', en: '{sku} back to healthy' },
   'toast.healthyBody': { uz: 'Qoldiq {stock} {unit} · {days} kunga yetadi.', ru: 'Остаток {stock} {unit} · хватит на {days} дн.', en: 'Stock {stock} {unit} · {days} days of cover.' },

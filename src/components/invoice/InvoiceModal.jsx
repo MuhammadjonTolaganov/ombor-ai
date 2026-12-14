@@ -25,7 +25,7 @@ export function InvoiceModal({ order, onClose }) {
       <div id="invoice-print" className="rounded-xl bg-white p-6 text-[12px] text-slate-800 shadow-2xl sm:p-9">
         <div className="flex flex-wrap items-start justify-between gap-6 border-b-2 border-slate-900 pb-5">
           <div>
-            <div className="flex items-center gap-2"><Logo size={28} /><span className="font-display text-lg font-semibold text-slate-900">OmborAI</span></div>
+            <div className="flex items-center gap-2"><Logo size={28} /><span className="font-display text-lg font-semibold text-slate-900">OmborHisob</span></div>
             <div className="mt-3 max-w-xs text-[11px] leading-relaxed text-slate-600">
               <b className="text-slate-900">{t('iv.seller')}</b> {t('iv.sellerName')}<br />
               {t('iv.sellerAddr')}

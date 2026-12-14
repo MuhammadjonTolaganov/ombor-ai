@@ -135,7 +135,7 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
               <div className="flex items-center gap-3 bg-[#17212b] px-4 py-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-violet-600"><Bot size={18} className="text-white" /></div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[14px] font-semibold text-white">OmborAI Optom Bot</div>
+                  <div className="text-[14px] font-semibold text-white">OmborHisob Optom Bot</div>
                   <div className="text-[11px] text-sky-300">{typing === 'bot' ? t('tg.typing') : t('tg.online')}</div>
                 </div>
                 <PulseDot color="bg-sky-400" />

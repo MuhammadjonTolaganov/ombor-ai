@@ -17,7 +17,7 @@ export const localize = (value, lang) => {
 
 function getSavedLang() {
   try {
-    const saved = localStorage.getItem('omborai-lang');
+    const saved = localStorage.getItem('ombor-hisob-lang');
     if (LANGS.some((l) => l.id === saved)) return saved;
   } catch (e) {
     // localStorage can be blocked, just use the default
@@ -31,7 +31,7 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     try {
-      localStorage.setItem('omborai-lang', lang);
+      localStorage.setItem('ombor-hisob-lang', lang);
     } catch (e) {
       // ignore
     }

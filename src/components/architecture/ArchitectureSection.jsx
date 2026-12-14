@@ -43,7 +43,7 @@ export function ArchitectureSection({ products, pricing, orders }) {
       },
     },
     {
-      method: 'GET', path: '/api/v1/ai/predictions', desc: 'arch.e3',
+      method: 'GET', path: '/api/v1/forecast/stockouts', desc: 'arch.e3',
       body: () => ({
         model: 'velocity-14d + lead-time-buffer',
         generated_at: new Date().toISOString(),

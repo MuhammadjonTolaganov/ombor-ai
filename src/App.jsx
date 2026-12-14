@@ -49,7 +49,7 @@ export default function App() {
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 5200);
   }, []);
 
-  // Applies stock deltas atomically and runs the AI threshold check.
+  // Applies stock deltas atomically and runs the low-stock threshold check.
   const applyMovements = useCallback((lines, source) => {
     const before = productsRef.current;
     const results = [];

@@ -1,6 +1,6 @@
 import { SAFETY_DAYS } from './constants';
 
-export const SQL_SCHEMA = `-- PostgreSQL 16 · OmborAI core schema
+export const SQL_SCHEMA = `-- PostgreSQL 16 · OmborHisob core schema
 CREATE TABLE products (
   id             SERIAL PRIMARY KEY,
   sku            VARCHAR(32) UNIQUE NOT NULL,
