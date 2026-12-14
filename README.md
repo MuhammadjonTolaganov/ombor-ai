@@ -18,6 +18,7 @@ Most building material shops in Uzbekistan still keep stock in notebooks or Exce
 
 ## Features
 
+- **3 languages**: O'zbekcha, Русский, English. Switch in the top bar; the choice is saved in the browser. Product names, bot messages and invoices change too
 - **Inventory table**: search by SKU or name, filter by category or low stock, + / − buttons update stock right away
 - **Pricing**: sliders for exchange rate, wholesale margin and retail markup. Only the imported part of each item's cost follows the dollar, so cement barely moves but LED lights and sanitaryware do
 - **Charts**: monthly inflow vs outflow (area or bars), category turnover, fast and slow movers
@@ -46,6 +47,7 @@ Everything runs in the browser with sample data. The backend part is a design (s
 src/
   components/   UI sections (hero, inventory, telegram, alerts, invoice, ...)
   data/         products, buyers, sample orders, constants
+  i18n/         translations (uz, ru, en) and the language context
   utils/        formatting and inventory math (velocity, days left, reorder qty)
   App.jsx       app state: stock, orders, purchase orders, pricing
 ```

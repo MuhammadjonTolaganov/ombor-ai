@@ -1,3 +1,4 @@
+import { useLang } from '../../i18n/LanguageContext';
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, Code2, Cpu, Database, RefreshCw, Send, Server, Terminal, Gauge } from 'lucide-react';
@@ -7,13 +8,14 @@ import { CARD, EASE, fadeUp } from '../../utils/ui';
 import { SectionHeader } from '../common/SectionHeader';
 
 export function ArchitectureSection({ products, pricing, orders }) {
+  const { t } = useLang();
   const [tab, setTab] = useState('endpoints');
   const [endpoint, setEndpoint] = useState(0);
   const [loading, setLoading] = useState(false);
 
   const endpoints = useMemo(() => [
     {
-      method: 'GET', path: '/api/v1/inventory', desc: 'Paginated stock levels with live FX-adjusted prices',
+      method: 'GET', path: '/api/v1/inventory', desc: 'arch.e1',
       body: () => ({
         rate_usd_uzs: pricing.rate,
         count: products.length,
@@ -25,7 +27,7 @@ export function ArchitectureSection({ products, pricing, orders }) {
       }),
     },
     {
-      method: 'POST', path: '/api/v1/webhook/telegram', desc: 'Telegram Bot API update → order + stock reservation',
+      method: 'POST', path: '/api/v1/webhook/telegram', desc: 'arch.e2',
       body: () => {
         const o = orders[0];
         return o ? {
@@ -41,7 +43,7 @@ export function ArchitectureSection({ products, pricing, orders }) {
       },
     },
     {
-      method: 'GET', path: '/api/v1/ai/predictions', desc: 'Days-to-stockout and reorder recommendations',
+      method: 'GET', path: '/api/v1/ai/predictions', desc: 'arch.e3',
       body: () => ({
         model: 'velocity-14d + lead-time-buffer',
         generated_at: new Date().toISOString(),
@@ -51,7 +53,7 @@ export function ArchitectureSection({ products, pricing, orders }) {
       }),
     },
     {
-      method: 'POST', path: '/api/v1/stock/movements', desc: 'Kirim / Chiqim ledger write (append-only)',
+      method: 'POST', path: '/api/v1/stock/movements', desc: 'arch.e4',
       body: () => ({ id: 88412, product_sku: 'CEM-M500-50', qty: -50, source: 'manual', on_hand_after: products[0].stock, created_at: new Date().toISOString() }),
     },
   ], [products, pricing, orders]);
@@ -64,17 +66,17 @@ export function ArchitectureSection({ products, pricing, orders }) {
   const ep = endpoints[endpoint];
 
   const nodes = [
-    { x: 70, label: 'Telegram Bot API', sub: 'B2B buyers', icon: Send, color: '#38BDF8' },
+    { x: 70, label: 'Telegram Bot API', sub: t('arch.n1'), icon: Send, color: '#38BDF8' },
     { x: 260, label: 'FastAPI', sub: 'webhook + REST', icon: Server, color: '#06B6D4' },
-    { x: 450, label: 'PostgreSQL 16', sub: 'ledger · orders', icon: Database, color: '#7C3AED' },
-    { x: 640, label: 'AI Forecast Worker', sub: 'Celery · 15 min', icon: Cpu, color: '#A78BFA' },
-    { x: 830, label: 'React Dashboard', sub: 'WebSocket push', icon: Gauge, color: '#10B981' },
+    { x: 450, label: 'PostgreSQL 16', sub: t('arch.n3'), icon: Database, color: '#7C3AED' },
+    { x: 640, label: t('arch.n4'), sub: t('arch.n4sub'), icon: Cpu, color: '#A78BFA' },
+    { x: 830, label: t('arch.n5'), sub: 'WebSocket push', icon: Gauge, color: '#10B981' },
   ];
 
   return (
     <section id="architecture" className="scroll-mt-24 py-20">
       <div className="mx-auto max-w-7xl px-5">
-        <SectionHeader eyebrow="Backend Architecture" icon={Code2} title="Python FastAPI + PostgreSQL + Telegram webhook + AI forecasting" desc="The pipeline behind the dashboard. Inspect the schema, read the forecasting service, or call an endpoint to see a response built from the live state on this page." />
+        <SectionHeader eyebrow={t('arch.eyebrow')} icon={Code2} title={t('arch.title')} desc={t('arch.desc')} />
 
         <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className={`${CARD} overflow-hidden p-5 sm:p-6`}>
           <div className="overflow-x-auto">
@@ -93,7 +95,7 @@ export function ArchitectureSection({ products, pricing, orders }) {
                 </circle>
               ))}
               {nodes.map((n) => (
-                <g key={n.label}>
+                <g key={n.x}>
                   <circle cx={n.x} cy="60" r="26" fill="#0D101A" stroke={n.color} strokeOpacity="0.7" strokeWidth="1.5" />
                   <circle cx={n.x} cy="60" r="32" fill="none" stroke={n.color} strokeOpacity="0.15">
                     <animate attributeName="r" values="28;36;28" dur="3s" repeatCount="indefinite" />
@@ -110,10 +112,10 @@ export function ArchitectureSection({ products, pricing, orders }) {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/5 pt-5">
-            {[{ id: 'endpoints', label: 'API Endpoints', icon: Terminal }, { id: 'schema', label: 'Database Schema', icon: Database }, { id: 'model', label: 'Forecast Service', icon: Cpu }].map((t) => (
-              <button key={t.id} onClick={() => setTab(t.id)} className={`relative flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[12.5px] ${tab === t.id ? 'text-white' : 'text-slate-400 hover:text-slate-200'}`}>
-                {tab === t.id && <motion.span layoutId="arch-tab" className="absolute inset-0 rounded-lg border border-violet-400/30 bg-violet-500/10" />}
-                <t.icon size={14} className="relative" /><span className="relative">{t.label}</span>
+            {[{ id: 'endpoints', label: t('arch.endpoints'), icon: Terminal }, { id: 'schema', label: t('arch.schema'), icon: Database }, { id: 'model', label: t('arch.model'), icon: Cpu }].map((tb) => (
+              <button key={tb.id} onClick={() => setTab(tb.id)} className={`relative flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[12.5px] ${tab === tb.id ? 'text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+                {tab === tb.id && <motion.span layoutId="arch-tab" className="absolute inset-0 rounded-lg border border-violet-400/30 bg-violet-500/10" />}
+                <tb.icon size={14} className="relative" /><span className="relative">{tb.label}</span>
               </button>
             ))}
           </div>
@@ -130,7 +132,7 @@ export function ArchitectureSection({ products, pricing, orders }) {
                           <span className="font-mono text-[12.5px] text-white">{e.path}</span>
                           <ChevronRight size={14} className={`ml-auto transition ${endpoint === i ? 'text-cyan-300' : 'text-slate-600'}`} />
                         </div>
-                        <div className="mt-1 text-[11.5px] text-slate-500">{e.desc}</div>
+                        <div className="mt-1 text-[11.5px] text-slate-500">{t(e.desc)}</div>
                       </button>
                     ))}
                   </div>
@@ -142,7 +144,7 @@ export function ArchitectureSection({ products, pricing, orders }) {
                     </div>
                     <div className="relative max-h-[360px] overflow-auto p-4">
                       {loading ? (
-                        <div className="flex items-center gap-2 font-mono text-[12px] text-cyan-300"><RefreshCw size={13} className="animate-spin" /> awaiting response…</div>
+                        <div className="flex items-center gap-2 font-mono text-[12px] text-cyan-300"><RefreshCw size={13} className="animate-spin" /> {t('arch.awaiting')}</div>
                       ) : (
                         <motion.pre initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="whitespace-pre font-mono text-[11.5px] leading-relaxed text-slate-300">
                           {JSON.stringify(ep.body(), null, 2)}
@@ -162,7 +164,7 @@ export function ArchitectureSection({ products, pricing, orders }) {
           </AnimatePresence>
 
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {[['p95 webhook latency', '64 ms'], ['Ledger writes', 'append-only'], ['Forecast refresh', 'every 15 min'], ['Auth', 'JWT + bot secret token']].map(([k, v]) => (
+            {[[t('arch.latency'), '64 ms'], [t('arch.ledger'), t('arch.appendOnly')], [t('arch.refresh'), t('arch.every15')], [t('arch.auth'), 'JWT + bot secret token']].map(([k, v]) => (
               <div key={k} className="rounded-xl border border-white/5 bg-white/[0.02] p-3"><div className="text-[10.5px] text-slate-500">{k}</div><div className="mt-0.5 font-mono text-[12.5px] text-white">{v}</div></div>
             ))}
           </div>

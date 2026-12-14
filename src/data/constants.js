@@ -9,12 +9,33 @@ export const SAFETY_DAYS = 6;
 export const REPO_URL = 'https://github.com/MuhammadjonTolaganov/ombor-ai';
 
 export const CATEGORIES = {
-  construction: { label: 'Construction Materials', short: 'Construction', color: '#06B6D4' },
-  plumbing: { label: 'Plumbing & Electrical', short: 'Plumbing & Elec.', color: '#7C3AED' },
-  household: { label: 'Household Essentials', short: 'Household', color: '#10B981' },
+  construction: {
+    label: { uz: 'Qurilish materiallari', ru: 'Стройматериалы', en: 'Construction Materials' },
+    short: { uz: 'Qurilish', ru: 'Стройматериалы', en: 'Construction' },
+    color: '#06B6D4',
+  },
+  plumbing: {
+    label: { uz: 'Santexnika va elektr', ru: 'Сантехника и электрика', en: 'Plumbing & Electrical' },
+    short: { uz: 'Santexnika', ru: 'Сантехника', en: 'Plumbing & Elec.' },
+    color: '#7C3AED',
+  },
+  household: {
+    label: { uz: 'Xo‘jalik mollari', ru: 'Хозтовары', en: 'Household Essentials' },
+    short: { uz: 'Xo‘jalik', ru: 'Хозтовары', en: 'Household' },
+    color: '#10B981',
+  },
 };
 
-export const UNIT_UZ = { bag: 'qop', t: 'tonna', sheet: 'varaq', pcs: 'dona', 'm²': 'm²', m: 'metr', bucket: 'chelak' };
+// unit names shown to the user
+export const UNITS = {
+  bag: { uz: 'qop', ru: 'мешок', en: 'bag' },
+  t: { uz: 't', ru: 'т', en: 't' },
+  sheet: { uz: 'varaq', ru: 'лист', en: 'sheet' },
+  pcs: { uz: 'dona', ru: 'шт', en: 'pcs' },
+  'm²': { uz: 'm²', ru: 'м²', en: 'm²' },
+  m: { uz: 'm', ru: 'м', en: 'm' },
+  bucket: { uz: 'chelak', ru: 'ведро', en: 'bucket' },
+};
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

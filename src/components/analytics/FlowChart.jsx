@@ -1,3 +1,5 @@
+import { useLang } from '../../i18n/LanguageContext';
+import { MONTH_NAMES } from '../../i18n/translations';
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BarChart3 } from 'lucide-react';
@@ -6,6 +8,8 @@ import { fmt, smoothPath } from '../../utils/format';
 import { CARD, CARD_HOVER, EASE } from '../../utils/ui';
 
 export function FlowChart({ liveFlow }) {
+  const { t, lang } = useLang();
+  const months = MONTH_NAMES[lang];
   const [mode, setMode] = useState('area');
   const [hover, setHover] = useState(null);
   const data = useMemo(() => {
@@ -38,22 +42,22 @@ export function FlowChart({ liveFlow }) {
     <div className={`${CARD} ${CARD_HOVER} flex flex-col p-5 sm:p-6 lg:col-span-2`}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-[13px] font-medium text-slate-300"><BarChart3 size={15} className="text-cyan-400" /> Monthly Inflow vs. Outflow · 2026</div>
-          <div className="mt-1 text-[12px] text-slate-500">Supplier shipments received vs. wholesale dispatches, mln UZS. December updates live.</div>
+          <div className="flex items-center gap-2 text-[13px] font-medium text-slate-300"><BarChart3 size={15} className="text-cyan-400" /> {t('chart.title')}</div>
+          <div className="mt-1 text-[12px] text-slate-500">{t('chart.desc')}</div>
         </div>
         <div className="flex rounded-xl border border-white/10 bg-white/[0.03] p-1 text-[12px]">
           {['area', 'bars'].map((m) => (
-            <button key={m} onClick={() => setMode(m)} className={`relative rounded-lg px-3 py-1.5 capitalize ${mode === m ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}>
+            <button key={m} onClick={() => setMode(m)} className={`relative rounded-lg px-3 py-1.5 ${mode === m ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}>
               {mode === m && <motion.span layoutId="chart-mode" className="absolute inset-0 rounded-lg bg-white/[0.08]" />}
-              <span className="relative">{m}</span>
+              <span className="relative">{t(`chart.${m}`)}</span>
             </button>
           ))}
         </div>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-5 text-[12px]">
-        <span className="flex items-center gap-2 text-slate-400"><span className="h-2 w-5 rounded-full bg-cyan-400" /> Inflow <b className="tabular text-white">{fmt(totIn)} mln</b></span>
-        <span className="flex items-center gap-2 text-slate-400"><span className="h-2 w-5 rounded-full bg-violet-500" /> Outflow <b className="tabular text-white">{fmt(totOut)} mln</b></span>
+        <span className="flex items-center gap-2 text-slate-400"><span className="h-2 w-5 rounded-full bg-cyan-400" /> {t('chart.inflow')} <b className="tabular text-white">{fmt(totIn)} {t('chart.mln')}</b></span>
+        <span className="flex items-center gap-2 text-slate-400"><span className="h-2 w-5 rounded-full bg-violet-500" /> {t('chart.outflow')} <b className="tabular text-white">{fmt(totOut)} {t('chart.mln')}</b></span>
       </div>
 
       <div className="relative mt-3">
@@ -83,7 +87,7 @@ export function FlowChart({ liveFlow }) {
             </g>
           ))}
           {MONTHS.map((m, i) => (
-            <text key={m} x={x(i)} y={H - 8} textAnchor="middle" className={`font-mono text-[10px] ${i === 11 ? 'fill-cyan-300' : 'fill-slate-600'}`}>{m}</text>
+            <text key={m} x={x(i)} y={H - 8} textAnchor="middle" className={`font-mono text-[10px] ${i === 11 ? 'fill-cyan-300' : 'fill-slate-600'}`}>{months[i]}</text>
           ))}
 
           <AnimatePresence mode="wait">
@@ -134,10 +138,10 @@ export function FlowChart({ liveFlow }) {
               className="pointer-events-none absolute top-2 z-10 w-44 rounded-xl border border-white/10 bg-[#0D101A]/95 p-3 text-[12px] shadow-xl backdrop-blur"
               style={{ left: `clamp(0px, calc(${(x(hover) / W) * 100}% - 88px), calc(100% - 176px))` }}
             >
-              <div className="mb-1.5 font-mono text-[11px] text-slate-500">{MONTHS[hover]} 2026{hover === 11 ? ' · live MTD' : ''}</div>
-              <div className="flex justify-between text-slate-300"><span className="text-cyan-300">Inflow</span><b className="tabular">{fmt(data.inflow[hover])} mln</b></div>
-              <div className="flex justify-between text-slate-300"><span className="text-violet-300">Outflow</span><b className="tabular">{fmt(data.outflow[hover])} mln</b></div>
-              <div className="mt-1.5 flex justify-between border-t border-white/10 pt-1.5 text-slate-400"><span>Net</span><b className={`tabular ${data.inflow[hover] - data.outflow[hover] >= 0 ? 'text-emerald-300' : 'text-amber-300'}`}>{data.inflow[hover] - data.outflow[hover] >= 0 ? '+' : ''}{fmt(data.inflow[hover] - data.outflow[hover])}</b></div>
+              <div className="mb-1.5 font-mono text-[11px] text-slate-500">{months[hover]} 2026{hover === 11 ? ` · ${t('chart.liveMtd')}` : ''}</div>
+              <div className="flex justify-between text-slate-300"><span className="text-cyan-300">{t('chart.inflow')}</span><b className="tabular">{fmt(data.inflow[hover])} {t('chart.mln')}</b></div>
+              <div className="flex justify-between text-slate-300"><span className="text-violet-300">{t('chart.outflow')}</span><b className="tabular">{fmt(data.outflow[hover])} {t('chart.mln')}</b></div>
+              <div className="mt-1.5 flex justify-between border-t border-white/10 pt-1.5 text-slate-400"><span>{t('chart.net')}</span><b className={`tabular ${data.inflow[hover] - data.outflow[hover] >= 0 ? 'text-emerald-300' : 'text-amber-300'}`}>{data.inflow[hover] - data.outflow[hover] >= 0 ? '+' : ''}{fmt(data.inflow[hover] - data.outflow[hover])}</b></div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -145,10 +149,10 @@ export function FlowChart({ liveFlow }) {
 
       <div className="mt-auto grid grid-cols-2 gap-2 border-t border-white/5 pt-4 sm:grid-cols-4">
         {[
-          ['Peak month', `${MONTHS[data.outflow.indexOf(Math.max(...data.outflow))]} · ${fmt(Math.max(...data.outflow))} mln`, 'text-white'],
-          ['Dec inflow (MTD)', `${data.inflow[11].toFixed(1)} mln`, 'text-cyan-300'],
-          ['Dec outflow (MTD)', `${data.outflow[11].toFixed(1)} mln`, 'text-violet-300'],
-          ['Live today', `+${(liveFlow.in / 1e6).toFixed(1)} / −${(liveFlow.out / 1e6).toFixed(1)} mln`, 'text-emerald-300'],
+          [t('chart.peak'), `${months[data.outflow.indexOf(Math.max(...data.outflow))]} · ${fmt(Math.max(...data.outflow))} ${t('chart.mln')}`, 'text-white'],
+          [t('chart.decIn'), `${data.inflow[11].toFixed(1)} ${t('chart.mln')}`, 'text-cyan-300'],
+          [t('chart.decOut'), `${data.outflow[11].toFixed(1)} ${t('chart.mln')}`, 'text-violet-300'],
+          [t('chart.liveToday'), `+${(liveFlow.in / 1e6).toFixed(1)} / −${(liveFlow.out / 1e6).toFixed(1)} ${t('chart.mln')}`, 'text-emerald-300'],
         ].map(([k, v, c]) => (
           <div key={k} className="rounded-xl border border-white/5 bg-black/20 p-3">
             <div className="text-[10.5px] text-slate-500">{k}</div>

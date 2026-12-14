@@ -4,16 +4,32 @@ import { ChevronRight, Menu, X } from 'lucide-react';
 import { EASE } from '../../utils/ui';
 import { Logo } from '../common/Logo';
 import { PulseDot } from '../common/PulseDot';
+import { LANGS, useLang } from '../../i18n/LanguageContext';
 
-export const NAV = [
-  { id: 'overview', label: 'Executive Overview' },
-  { id: 'inventory', label: 'Inventory & Auto-Pricing' },
-  { id: 'telegram', label: 'Telegram B2B Bot' },
-  { id: 'alerts', label: 'AI Alerts & Invoices' },
-  { id: 'architecture', label: 'Backend Architecture' },
-];
+export const NAV = ['overview', 'inventory', 'telegram', 'alerts', 'architecture'].map((id) => ({ id, label: `nav.${id}` }));
+
+function LangSwitch() {
+  const { lang, setLang, t } = useLang();
+  return (
+    <div className="flex rounded-xl border border-white/10 bg-white/[0.03] p-0.5" role="group" aria-label={t('nav.language')}>
+      {LANGS.map((l) => (
+        <button
+          key={l.id}
+          onClick={() => setLang(l.id)}
+          title={l.label}
+          aria-pressed={lang === l.id}
+          className={`relative rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors ${lang === l.id ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
+        >
+          {lang === l.id && <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-lg bg-gradient-to-r from-cyan-500/30 to-violet-500/30" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+          <span className="relative">{l.short}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function Navbar({ active }) {
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const go = (id) => {
     setOpen(false);
@@ -43,15 +59,18 @@ export function Navbar({ active }) {
               {active === n.id && (
                 <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-xl border border-white/10 bg-white/[0.06]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
               )}
-              <span className="relative">{n.label}</span>
+              <span className="relative">{t(n.label)}</span>
             </button>
           ))}
         </div>
-        <div className="ml-auto hidden items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-3 py-1.5 font-mono text-[11px] text-emerald-300 sm:flex xl:ml-0">
+        <div className="ml-auto hidden items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-3 py-1.5 font-mono text-[11px] text-emerald-300 lg:flex xl:hidden 2xl:flex">
           <PulseDot />
-          System Online • FastAPI + PostgreSQL
+          {t('nav.status')}
         </div>
-        <button className="ml-auto rounded-lg p-2 text-slate-300 hover:bg-white/5 sm:ml-0 xl:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu">
+        <div className="ml-auto lg:ml-0">
+          <LangSwitch />
+        </div>
+        <button className="rounded-lg p-2 text-slate-300 hover:bg-white/5 xl:hidden" onClick={() => setOpen((o) => !o)} aria-label="Menu">
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </nav>
@@ -65,7 +84,7 @@ export function Navbar({ active }) {
           >
             {NAV.map((n) => (
               <button key={n.id} onClick={() => go(n.id)} className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm ${active === n.id ? 'bg-white/[0.06] text-white' : 'text-slate-400'}`}>
-                {n.label} <ChevronRight size={14} />
+                {t(n.label)} <ChevronRight size={14} />
               </button>
             ))}
           </motion.div>

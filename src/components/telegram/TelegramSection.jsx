@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, FileText, Minus, Plus, RefreshCw, Send, Server, ShoppingCart, Truck, Zap, Paperclip, Smile } from 'lucide-react';
-import { BUYERS, BOT_PRODUCT_IDS } from '../../data/buyers';
-import { UNIT_UZ } from '../../data/constants';
+import { BUYERS, BOT_PRODUCT_IDS, DEMO_BUYER } from '../../data/buyers';
+import { UNITS } from '../../data/constants';
+import { useLang } from '../../i18n/LanguageContext';
 import { fmt, fmtCompact, fmtQty, timeNow, rand, randInt, pick, roundTo } from '../../utils/format';
-import { pricesFor } from '../../utils/inventory';
+import { pricesFor, productNames } from '../../utils/inventory';
 import { CARD, EASE, fadeUp } from '../../utils/ui';
 import { PulseDot } from '../common/PulseDot';
 import { SectionHeader } from '../common/SectionHeader';
 
 export function TelegramSection({ products, pricing, createOrder, orders, setOrders, onInvoice, nextOrderId }) {
-  const [messages, setMessages] = useState(() => [
-    { id: 'm0', from: 'bot', text: 'Assalomu alaykum! 👷 Ulgurji buyurtma botiga xush kelibsiz.\nMahsulotni tanlang, miqdorni kiriting va «Buyurtma berish» tugmasini bosing.', time: '09:02' },
-  ]);
+  const { t, L, lang } = useLang();
+  // messages keep data, not text, so they switch language too
+  const [messages, setMessages] = useState(() => [{ id: 'm0', from: 'bot', kind: 'greet', time: '09:02' }]);
   const [cart, setCart] = useState({});
   const [busy, setBusy] = useState(false);
   const [typing, setTyping] = useState(null);
@@ -34,11 +35,11 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
 
   const runOrder = (buyer, lines) => {
     setBusy(true);
-    const orderText = `Buyurtma:\n${lines.map((l) => `• ${l.p.uz} — ${fmtQty(l.qty)} ${UNIT_UZ[l.p.unit]}`).join('\n')}\nTo‘lov: ${buyer.pay}`;
+    const orderLines = lines.map((l) => ({ names: productNames(l.p), qty: l.qty, unit: l.p.unit }));
     setTyping('user');
     later(() => {
       setTyping(null);
-      setMessages((m) => [...m, { id: `u${Date.now()}`, from: 'user', who: buyer.name, text: orderText, time: timeNow() }]);
+      setMessages((m) => [...m, { id: `u${Date.now()}`, from: 'user', kind: 'order', who: buyer.name, lines: orderLines, pay: buyer.pay, time: timeNow() }]);
       setTyping('bot');
     }, 1100);
     later(() => {
@@ -51,9 +52,9 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
         {
           id: `b${Date.now()}`,
           from: 'bot',
-          text: order
-            ? `✅ Buyurtma #${order.id} qabul qilindi!\nJami (QQS bilan): ${fmt(order.total)} so‘m\nZaxira band qilindi. Hisob-faktura tayyorlanmoqda… 📄`
-            : '⚠️ Kechirasiz, tanlangan mahsulotlar omborda yetarli emas. Menejer siz bilan bog‘lanadi.',
+          kind: order ? 'accepted' : 'failed',
+          orderId: order?.id,
+          total: order?.total,
           time: timeNow(),
         },
       ]);
@@ -81,7 +82,7 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
 
   const submitCart = () => {
     if (busy || !cartLines.length) return;
-    runOrder({ name: 'Siz (demo xaridor)', role: 'Portfolio tashrifchisi', handle: '@you', phone: '+998 •• ••• •• ••', pay: 'Click' }, cartLines);
+    runOrder(DEMO_BUYER, cartLines);
     setCart({});
   };
 
@@ -93,18 +94,26 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
 
   const dispatch = (id) => setOrders((os) => os.map((o) => (o.id === id ? { ...o, status: 'dispatched' } : o)));
 
+  const messageText = (m) => {
+    if (m.kind === 'greet') return t('tg.greet');
+    if (m.kind === 'accepted') return t('tg.accepted', { id: m.orderId, total: fmt(m.total) });
+    if (m.kind === 'failed') return t('tg.failed');
+    const rows = m.lines.map((l) => `• ${L(l.names)} — ${fmtQty(l.qty)} ${L(UNITS[l.unit])}`);
+    return [t('tg.order'), ...rows, t('tg.pay', { pay: m.pay })].join('\n');
+  };
+
   const STATUS = {
-    new: { label: 'Webhook received', cls: 'border-sky-400/30 bg-sky-400/10 text-sky-300', step: 0 },
-    reserved: { label: 'Stock reserved', cls: 'border-violet-400/30 bg-violet-400/10 text-violet-300', step: 1 },
-    invoice_ready: { label: 'Invoice ready', cls: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300', step: 2 },
-    dispatched: { label: 'Dispatched', cls: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300', step: 3 },
+    new: { label: t('st.new'), cls: 'border-sky-400/30 bg-sky-400/10 text-sky-300', step: 0 },
+    reserved: { label: t('st.reserved'), cls: 'border-violet-400/30 bg-violet-400/10 text-violet-300', step: 1 },
+    invoice_ready: { label: t('st.invoice'), cls: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300', step: 2 },
+    dispatched: { label: t('st.dispatched'), cls: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300', step: 3 },
   };
 
   return (
     <section id="telegram" className="relative scroll-mt-24 py-20">
       <div className="pointer-events-none absolute inset-x-0 top-20 h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(14,165,233,0.08),transparent_60%)]" />
       <div className="relative mx-auto max-w-7xl px-5">
-        <SectionHeader eyebrow="Telegram B2B Bot · Live Webhook" icon={Send} title="Wholesale orders straight from Telegram into the ERP queue" desc="Build a cart in the bot or fire a simulated buyer order. The webhook lands in FastAPI, stock is deducted atomically, and an invoice is drafted in seconds." />
+        <SectionHeader eyebrow={t('tg.eyebrow')} icon={Send} title={t('tg.title')} desc={t('tg.desc')} />
 
         <div className="mb-5 flex flex-wrap items-center gap-3">
           <motion.button
@@ -114,9 +123,9 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_36px_-8px_rgba(14,165,233,0.8)] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
           >
             {busy ? <RefreshCw size={16} className="animate-spin" /> : <Zap size={16} />}
-            {busy ? 'Processing webhook…' : 'Simulate Incoming Telegram Order'}
+            {busy ? t('tg.processing') : t('tg.simulate')}
           </motion.button>
-          <span className="font-mono text-[11px] text-slate-500">next id → #{nextOrderId}</span>
+          <span className="font-mono text-[11px] text-slate-500">{t('tg.nextId')} → #{nextOrderId}</span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[380px_72px_1fr]">
@@ -127,7 +136,7 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-violet-600"><Bot size={18} className="text-white" /></div>
                 <div className="min-w-0 flex-1">
                   <div className="text-[14px] font-semibold text-white">OmborAI Optom Bot</div>
-                  <div className="text-[11px] text-sky-300">{typing === 'bot' ? 'yozmoqda…' : 'bot · online'}</div>
+                  <div className="text-[11px] text-sky-300">{typing === 'bot' ? t('tg.typing') : t('tg.online')}</div>
                 </div>
                 <PulseDot color="bg-sky-400" />
               </div>
@@ -136,8 +145,8 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
                   {messages.map((m) => (
                     <motion.div key={m.id} initial={{ opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
                       <div className={`max-w-[86%] rounded-2xl px-3 py-2 text-[12.5px] leading-snug shadow ${m.from === 'user' ? 'rounded-br-md bg-[#2b5278] text-white' : 'rounded-bl-md bg-[#182533] text-slate-100'}`}>
-                        {m.who && <div className="mb-0.5 text-[11px] font-semibold text-sky-300">{m.who}</div>}
-                        <div className="whitespace-pre-line">{m.text}</div>
+                        {m.who && <div className="mb-0.5 text-[11px] font-semibold text-sky-300">{L(m.who)}</div>}
+                        <div className="whitespace-pre-line">{messageText(m)}</div>
                         <div className="mt-1 text-right text-[10px] text-slate-400">{m.time}{m.from === 'user' ? ' ✓✓' : ''}</div>
                       </div>
                     </motion.div>
@@ -158,13 +167,13 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
                   {botProducts.map((p) => (
                     <div key={p.id} className="flex items-center justify-between rounded-lg bg-[#22303d] px-2 py-1.5">
                       <div className="min-w-0">
-                        <div className="truncate text-[11px] text-slate-100">{p.uz.split(',')[0].split(' (')[0]}</div>
-                        <div className="tabular font-mono text-[9.5px] text-sky-300">{fmtCompact(pricesFor(p, pricing).wholesale)}/{UNIT_UZ[p.unit]}</div>
+                        <div className="truncate text-[11px] text-slate-100">{L(productNames(p)).split(',')[0].split(' (')[0]}</div>
+                        <div className="tabular font-mono text-[9.5px] text-sky-300">{fmtCompact(pricesFor(p, pricing).wholesale, lang)}/{L(UNITS[p.unit])}</div>
                       </div>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => setQty(p, -1)} className="flex h-5 w-5 items-center justify-center rounded bg-black/30 text-slate-300 hover:text-white" aria-label="Kamaytirish"><Minus size={10} /></button>
+                        <button onClick={() => setQty(p, -1)} className="flex h-5 w-5 items-center justify-center rounded bg-black/30 text-slate-300 hover:text-white" aria-label={t('tg.minus')}><Minus size={10} /></button>
                         <span className="tabular w-7 text-center font-mono text-[10.5px] text-white">{cart[p.id] || 0}</span>
-                        <button onClick={() => setQty(p, 1)} className="flex h-5 w-5 items-center justify-center rounded bg-black/30 text-slate-300 hover:text-white" aria-label="Ko'paytirish"><Plus size={10} /></button>
+                        <button onClick={() => setQty(p, 1)} className="flex h-5 w-5 items-center justify-center rounded bg-black/30 text-slate-300 hover:text-white" aria-label={t('tg.plus')}><Plus size={10} /></button>
                       </div>
                     </div>
                   ))}
@@ -172,8 +181,8 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
                 <div className="mt-2 flex items-center gap-2">
                   <Paperclip size={16} className="text-slate-500" />
                   <button onClick={submitCart} disabled={busy || !cartLines.length} className="flex flex-1 items-center justify-between rounded-lg bg-[#2b5278] px-3 py-2 text-[12px] font-medium text-white transition hover:bg-[#326296] disabled:opacity-40">
-                    <span className="flex items-center gap-1.5"><ShoppingCart size={13} /> Buyurtma berish</span>
-                    <span className="tabular font-mono text-[11px]">{cartLines.length ? `${fmtCompact(cartTotal)} so‘m` : '—'}</span>
+                    <span className="flex items-center gap-1.5"><ShoppingCart size={13} /> {t('tg.submit')}</span>
+                    <span className="tabular font-mono text-[11px]">{cartLines.length ? `${fmtCompact(cartTotal, lang)} ${t('cur')}` : '—'}</span>
                   </button>
                   <Smile size={16} className="text-slate-500" />
                 </div>
@@ -200,8 +209,8 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
           {/* ERP queue */}
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className={`${CARD} flex flex-col p-5`}>
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-[13px] font-medium text-slate-300"><Server size={15} className="text-cyan-400" /> ERP Order Queue</div>
-              <span className="font-mono text-[10px] text-slate-500">{orders.length} orders today</span>
+              <div className="flex items-center gap-2 text-[13px] font-medium text-slate-300"><Server size={15} className="text-cyan-400" /> {t('tg.queue')}</div>
+              <span className="font-mono text-[10px] text-slate-500">{t('tg.ordersToday', { n: orders.length })}</span>
             </div>
             <div className="mt-3 space-y-1 rounded-xl border border-white/5 bg-black/30 p-2.5 font-mono text-[10.5px]">
               <AnimatePresence initial={false}>
@@ -227,16 +236,16 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
                             <span className="font-mono text-[12px] font-semibold text-white">#{o.id}</span>
                             <span className={`rounded-full border px-2 py-0.5 text-[10px] ${st.cls}`}>{st.label}</span>
                           </div>
-                          <div className="mt-1 text-[12px] text-slate-300">{o.buyer.name} <span className="text-slate-500">· {o.buyer.role}</span></div>
+                          <div className="mt-1 text-[12px] text-slate-300">{L(o.buyer.name)} <span className="text-slate-500">· {L(o.buyer.role)}</span></div>
                         </div>
                         <div className="text-right">
-                          <div className="tabular font-mono text-[13px] text-white">{fmt(o.total)} <span className="text-[10px] text-slate-500">UZS</span></div>
-                          <div className="font-mono text-[10px] text-slate-500">{o.time} · {o.buyer.pay}</div>
+                          <div className="tabular font-mono text-[13px] text-white">{fmt(o.total)} <span className="text-[10px] text-slate-500">{t('cur')}</span></div>
+                          <div className="font-mono text-[10px] text-slate-500">{o.time} · {L(o.buyer.pay)}</div>
                         </div>
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {o.lines.map((l) => (
-                          <span key={l.sku} className="rounded-md border border-white/5 bg-white/[0.03] px-2 py-0.5 text-[10.5px] text-slate-400">{l.name.split(' (')[0]} × <b className="text-slate-200">{fmtQty(l.qty)}</b></span>
+                          <span key={l.sku} className="rounded-md border border-white/5 bg-white/[0.03] px-2 py-0.5 text-[10.5px] text-slate-400">{L(l.names).split(' (')[0]} × <b className="text-slate-200">{fmtQty(l.qty)}</b></span>
                         ))}
                       </div>
                       <div className="mt-3 flex items-center gap-1">
@@ -246,11 +255,11 @@ export function TelegramSection({ products, pricing, createOrder, orders, setOrd
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
                         <button disabled={st.step < 2} onClick={() => onInvoice(o)} className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-[11.5px] font-medium text-cyan-200 transition hover:bg-cyan-400/20 disabled:opacity-30">
-                          <FileText size={13} /> Generate Invoice
+                          <FileText size={13} /> {t('btn.invoice')}
                         </button>
                         {o.status === 'invoice_ready' && (
                           <button onClick={() => dispatch(o.id)} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11.5px] text-slate-300 transition hover:border-emerald-400/40 hover:text-emerald-200">
-                            <Truck size={13} /> Mark dispatched
+                            <Truck size={13} /> {t('btn.dispatch')}
                           </button>
                         )}
                       </div>

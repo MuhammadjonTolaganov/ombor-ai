@@ -1,10 +1,17 @@
 export const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-export const fmtCompact = (n) => {
+const COMPACT = {
+  uz: ['mlrd', 'mln', 'ming'],
+  ru: ['млрд', 'млн', 'тыс'],
+  en: ['bn', 'mln', 'k'],
+};
+
+export const fmtCompact = (n, lang = 'en') => {
+  const [bn, mn, k] = COMPACT[lang] || COMPACT.en;
   const a = Math.abs(n);
-  if (a >= 1e9) return `${(n / 1e9).toFixed(2)} mlrd`;
-  if (a >= 1e6) return `${(n / 1e6).toFixed(1)} mln`;
-  if (a >= 1e3) return `${(n / 1e3).toFixed(1)} k`;
+  if (a >= 1e9) return `${(n / 1e9).toFixed(2)} ${bn}`;
+  if (a >= 1e6) return `${(n / 1e6).toFixed(1)} ${mn}`;
+  if (a >= 1e3) return `${(n / 1e3).toFixed(1)} ${k}`;
   return fmt(n);
 };
 

@@ -29,3 +29,5 @@ export const HEALTH = {
   warning: { label: 'Low', dot: 'bg-amber-400', text: 'text-amber-300', ring: 'border-amber-400/30 bg-amber-400/10', bar: '#F59E0B' },
   healthy: { label: 'Healthy', dot: 'bg-emerald-400', text: 'text-emerald-300', ring: 'border-emerald-400/30 bg-emerald-400/10', bar: '#10B981' },
 };
+
+export const productNames = (p) => ({ en: p.name, uz: p.uz, ru: p.ru });

@@ -1,8 +1,10 @@
+import { useLang } from '../../i18n/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, CheckCircle2, ShieldAlert, Sparkles, X } from 'lucide-react';
 import { EASE } from '../../utils/ui';
 
 export function Toasts({ toasts, dismiss }) {
+  const { t: tr } = useLang();
   const tone = {
     critical: 'border-rose-500/40 text-rose-200',
     warning: 'border-amber-400/40 text-amber-200',
@@ -27,10 +29,10 @@ export function Toasts({ toasts, dismiss }) {
             >
               <Icon size={18} className="mt-0.5 shrink-0" />
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] font-semibold">{t.title}</div>
-                {t.body && <div className="mt-0.5 text-[12px] leading-snug text-slate-400">{t.body}</div>}
+                <div className="text-[13px] font-semibold">{tr(t.title.key, t.title.vars)}</div>
+                {t.body && <div className="mt-0.5 text-[12px] leading-snug text-slate-400">{tr(t.body.key, t.body.vars)}</div>}
               </div>
-              <button onClick={() => dismiss(t.id)} className="text-slate-500 hover:text-white" aria-label="Dismiss">
+              <button onClick={() => dismiss(t.id)} className="text-slate-500 hover:text-white" aria-label={tr('toast.dismiss')}>
                 <X size={14} />
               </button>
             </motion.div>
