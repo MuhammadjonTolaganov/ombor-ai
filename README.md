@@ -1,23 +1,54 @@
-# OmborAI — Autonomous Inventory Intelligence
+# OmborAI
 
-Enterprise B2B inventory, supply-chain ERP and AI analytics dashboard for construction materials and household goods wholesale/retail in Uzbekistan.
+Inventory and supply chain dashboard for a construction materials and household goods store (wholesale + retail). "Ombor" means warehouse in Uzbek.
 
-**Live demo:** https://ombor-ai.vercel.app
+Live: https://ombor-ai.vercel.app
 
-## What works in the browser
+![Hero](docs/hero.jpg)
 
-- **Live telemetry hero** with an animated canvas wave mesh and animated KPI counters (stock valuation, active SKUs, Telegram orders, stockout prevention).
-- **Inventory ledger** with SKU search, category filters, low-stock filter, and `+ Kirim` / `− Chiqim` buttons that update stock, warehouse value, ledger and AI forecasts instantly.
-- **Dynamic pricing engine**: USD/UZS rate, wholesale margin and retail markup sliders reprice all 16 SKUs, with per-cell diff indicators. Only the import share of each item's cost follows the exchange rate.
-- **Analytics**: interactive SVG inflow vs. outflow chart (area/bars, hover tooltips, December updates live) and a category turnover bento.
-- **Telegram B2B bot simulator**: build a cart in the bot UI or simulate an incoming buyer order; the webhook packet animates into the ERP queue, stock is deducted, and the order moves through reserved → invoice ready → dispatched.
-- **AI low-stock sentinel**: days-to-stockout from rolling 14-day velocity, reorder quantity = velocity × (lead time + 6 safety days) − on hand, one-click auto-drafted supplier PO, and PO receipt posts a Kirim.
-- **Hisob-faktura**: itemised invoice with QQS 12%, verification code and print / save-as-PDF.
-- **Backend architecture**: animated FastAPI + PostgreSQL + Telegram webhook + forecast worker pipeline, SQL schema, forecasting service, and API endpoints that return JSON built from the live page state.
+## Why I made this
 
-## Stack
+Most building material shops in Uzbekistan still keep stock in notebooks or Excel, take wholesale orders through Telegram, and reprice everything by hand when the dollar rate moves. I wanted to show how one system could handle all of that:
 
-React 18 · Vite · Tailwind CSS · Framer Motion · Lucide icons. The entire app lives in `src/App.jsx`.
+- stock in / out (kirim / chiqim) with a live warehouse value
+- prices that follow the USD/UZS rate and margin settings
+- Telegram bot orders going straight into the order queue
+- warnings before an item runs out, with a suggested reorder amount
+- invoices (hisob-faktura) with 12% VAT (QQS)
+
+## Features
+
+- **Inventory table**: search by SKU or name, filter by category or low stock, + / − buttons update stock right away
+- **Pricing**: sliders for exchange rate, wholesale margin and retail markup. Only the imported part of each item's cost follows the dollar, so cement barely moves but LED lights and sanitaryware do
+- **Charts**: monthly inflow vs outflow (area or bars), category turnover, fast and slow movers
+- **Telegram bot demo**: add items to a cart in the bot, or press "Simulate Incoming Telegram Order" to get a random buyer order. The order reserves stock and goes from received → reserved → invoice ready → dispatched
+- **Low stock alerts**: days left = stock / average daily sales over the last 14 days. Reorder amount = daily sales × (supplier lead time + 6 safety days) − stock. One click drafts a purchase order, and receiving it adds the stock back
+- **Invoice**: itemised hisob-faktura with VAT, print or save as PDF
+- **Backend section**: the planned FastAPI + PostgreSQL + Telegram webhook setup, database schema and API endpoints
+
+![Telegram order flow](docs/telegram.jpg)
+
+![Invoice](docs/invoice.jpg)
+
+## Tech
+
+- React 18 + Vite
+- Tailwind CSS
+- Framer Motion for animations
+- Lucide icons
+- Charts are plain SVG, the hero background is a canvas animation
+
+Everything runs in the browser with sample data. The backend part is a design (schema + endpoints), not deployed yet.
+
+## Project structure
+
+```
+src/
+  components/   UI sections (hero, inventory, telegram, alerts, invoice, ...)
+  data/         products, buyers, sample orders, constants
+  utils/        formatting and inventory math (velocity, days left, reorder qty)
+  App.jsx       app state: stock, orders, purchase orders, pricing
+```
 
 ## Run locally
 
@@ -26,6 +57,9 @@ npm install
 npm run dev
 ```
 
-## Deploy
+## Next steps
 
-Import the repository on [vercel.com/new](https://vercel.com/new). Vercel detects Vite automatically (build: `npm run build`, output: `dist`).
+- real FastAPI backend with PostgreSQL
+- connect an actual Telegram bot (aiogram)
+- real QR code on invoices
+- login and roles (manager / cashier)
