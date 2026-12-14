@@ -2,7 +2,7 @@
 
 Inventory and supply chain dashboard for a construction materials and household goods store (wholesale + retail). "Ombor" means warehouse in Uzbek.
 
-Live: https://ombor-hisob.vercel.app
+Live: https://omborhisob.vercel.app
 
 ![Hero](docs/hero.jpg)
 
