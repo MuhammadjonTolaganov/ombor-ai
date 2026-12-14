@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; background: #07080D; }
+body { @apply bg-[#07080D] text-slate-200 font-sans antialiased; }
+::selection { background: rgba(6, 182, 212, 0.35); color: #fff; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #07080D; }
+::-webkit-scrollbar-thumb { background: #1f2433; border-radius: 8px; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  #invoice-print, #invoice-print * { visibility: visible !important; }
+  #invoice-print { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; }
+  .no-print { display: none !important; }
+  @page { size: A4; margin: 12mm; }
+}
